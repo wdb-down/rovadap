@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RovaDAP</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_player">Player</string>
+    <string name="tab_dsp">DSP / EQ</string>
+
+    <string name="permission_title">Storage Access Required</string>
+    <string name="permission_desc">On Android 11+, enable All-Files Access so RovaDAP can directly scan SD Cards and read .CUE sheets alongside FLAC, WAV, ALAC, OPUS, OGG, M4A, and MP3 files.</string>
+    <string name="permission_grant">Grant Media Permission</string>
+    <string name="permission_all_files">Enable All-Files Access (SD / CUE)</string>
+
+    <string name="battery_title">Screen-Off Stability (Doze)</string>
+    <string name="battery_desc">Exclude RovaDAP from battery optimization to prevent Doze/LMK audio dropouts while screen is off.</string>
+    <string name="battery_allow">Disable Optimization</string>
+
+    <string name="empty_folder">No audio files, playlists, or subfolders here</string>
+    <string name="no_track_selected">Select a track from Folders</string>
+    <string name="tech_spec_header">AUDIO SIGNAL TELEMETRY</string>
+    <string name="label_format">FORMAT</string>
+    <string name="label_sample_rate">SAMPLE RATE</string>
+    <string name="label_bit_depth">BIT DEPTH</string>
+    <string name="label_bitrate">BITRATE</string>
+    <string name="label_output_path">OUTPUT PATH</string>
+    <string name="badge_float_pipeline">32-BIT FLOAT</string>
+    <string name="badge_gapless">GAPLESS</string>
+    <string name="up_folder">Up</string>
+
+    <string name="search_hint">Search title, artist, album, file…</string>
+    <string name="new_playlist">+ New Playlist</string>
+
+    <string name="dsp_bypass">Bypass DSP</string>
+    <string name="dsp_save_preset">Save Preset</string>
+    <string name="dsp_reset_flat">Flat</string>
+    <string name="dsp_preamp_title">PRE-AMP &amp; ANTI-CLIPPING</string>
+    <string name="dsp_auto_preamp">Auto-Preamp (Headroom)</string>
+    <string name="dsp_soft_limiter">Soft Limiter (-0.5 dBFS)</string>
+    <string name="dsp_stage_title">REPLAYGAIN, BALANCE &amp; CROSSFEED</string>
+    <string name="dsp_replaygain">ReplayGain Mode</string>
+    <string name="dsp_balance">Stereo Balance</string>
+    <string name="dsp_crossfeed">IEM Crossfeed</string>
+    <string name="dsp_eq_title">10-BAND PARAMETRIC EQ (TDF-II)</string>
+    <string name="dsp_eq_hint">Tap a band badge to edit Frequency, Q, or Filter Type</string>
+
+    <string name="dap_activate">Aktifkan DAP Mode</string>
+    <string name="dap_settings">DAP Settings</string>
+    <string name="dap_exit_hold">Tahan 3 Detik untuk Keluar DAP</string>
+    <string name="dap_pocket_lock">Pocket Lock</string>
+    <string name="dap_queue_search">Queue / Search</string>
+    <string name="dap_library">Library</string>
+    <string name="dap_dsp">DSP / EQ</string>
+</resources>

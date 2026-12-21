@@ -1,0 +1,29 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+*/build/
+core/*/build/
+
+# IDE & Kotlin caches
+.idea/
+*.iml
+.kotlin/
+
+# Local & Signing configs (NEVER commit)
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# Build artifacts & temporary files
+*.apk
+*.aab
+*.log
+*.png
+.DS_Store
+
+# Workspace metadata & attachments
+.cloud-attachments/
+.freebuff/

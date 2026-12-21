@@ -1,0 +1,23 @@
+# Keep Media3, ViewBinding, models, and Fase 3 DAP classes for R8 release builds
+-keep class id.rovadap.core.model.** { *; }
+-keep class id.rovadap.core.dap.** { *; }
+-keep class id.rovadap.core.scanner.PlaylistJsonCodec { *; }
+-keep class id.rovadap.player.ui.dap.** { *; }
+-keep class id.rovadap.player.ui.track.TrackMenuHelper { *; }
+-keep class id.rovadap.player.ui.playlist.** { *; }
+-keep class id.rovadap.player.RovaDapApp { *; }
+-keep class id.rovadap.core.scanner.TrackFileManager { *; }
+-keep class id.rovadap.core.audio.pipeline.DspJsonCodec { *; }
+-keep class id.rovadap.core.dap.DapRootRestoreCodec { *; }
+-keep class id.rovadap.core.audio.service.PlaybackService { *; }
+-keep class id.rovadap.core.audio.pipeline.FloatDspKernel { *; }
+-keep class id.rovadap.core.audio.usb.** { *; }
+-keep class id.rovadap.core.online.** { *; }
+-keep class id.rovadap.core.audio.online.** { *; }
+-keep class id.rovadap.player.ui.usb.** { *; }
+-keep class id.rovadap.player.ui.online.** { *; }
+-keep class id.rovadap.player.ui.browser.** { *; }
+-keep class id.rovadap.player.ui.player.** { *; }
+-keep class id.rovadap.player.ui.online.YouTubeLoginActivity { *; }
+-keep class id.rovadap.core.online.YouTubeAuthHelper { *; }
+-keep class id.rovadap.core.online.YouTubeAuthSession { *; }

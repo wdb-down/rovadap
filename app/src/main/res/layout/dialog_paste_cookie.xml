@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="20dp">
+
+    <EditText
+        android:id="@+id/etPasteCookie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_online_search"
+        android:gravity="top|start"
+        android:hint="SAPISID=...; __Secure-3PAPISID=...;"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:maxLines="5"
+        android:minLines="3"
+        android:padding="10dp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/online_text_muted"
+        android:textSize="12sp" />
+</FrameLayout>
