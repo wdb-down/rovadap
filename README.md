@@ -10,6 +10,12 @@ Pemutar musik Android audiophile ringan yang dioptimalkan untuk perangkat dengan
 - **Streaming YouTube Music**: Integrasi klien InnerTube dengan cover art ringan (`RGB_565` & disk cache thumbnail 16 MB, cache stream audio 128 MB) di tab Online, DAP Mode, maupun daftar antrean DAP Mode & Player; kategori Home / New Releases / Charts, Detail Album & Artis, indikator interaktif `Radio ON/OFF` (Radio Auto-Queue), tab Pustaka akun, serta mekanisme fallback untuk lagu bertanda usia 17+.
 - **Antarmuka & Kompatibilitas**: Tombol `Antrean (N)` pada tab Player serta kompatibilitas notifikasi playback untuk Android 13–15 (`POST_NOTIFICATIONS` & `mediaPlayback` foreground service).
 
+## Tampilan Aplikasi
+
+| Tab Online (`Rova Online`) | Player & Antrean | Dedicated DAP Mode |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/online.png" alt="Tab Online RovaDAP" width="240" /> | <img src="docs/screenshots/player.png" alt="Tab Player dan Antrean RovaDAP" width="240" /> | <img src="docs/screenshots/dap-mode.png" alt="Dedicated DAP Mode RovaDAP" width="240" /> |
+
 ## Catatan Status `v1.0.0`
 
 - Rilis stabil **v1.0.0** mencakup perbaikan stabilisasi `YouTubeLoginActivity`, tampilan cover art lagu online di kedua daftar antrean, serta polesan UI untuk layar 720×1280.
