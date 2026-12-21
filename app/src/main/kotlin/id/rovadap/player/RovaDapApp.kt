@@ -14,6 +14,7 @@ import id.rovadap.core.online.OnlineStreamResolverImpl
 import id.rovadap.core.online.YouTubeAuthSession
 import id.rovadap.player.ui.online.OnlineThumbnailLoader
 import id.rovadap.player.ui.online.YouTubeAuthStore
+import id.rovadap.player.update.AppUpdateInstaller
 import id.rovadap.core.scanner.AlbumArtCache
 import id.rovadap.core.scanner.AudioFileHeaderParser
 import id.rovadap.core.scanner.LibraryTracksLoader
@@ -81,6 +82,7 @@ class RovaDapApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppUpdateInstaller.cleanupUpdateCache(this)
         playerRepository = PlayerRepository(this) { track ->
             withContext(Dispatchers.IO) {
                 AudioFileHeaderParser.enrichTrackForPlayback(track)

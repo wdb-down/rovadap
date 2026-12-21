@@ -22,6 +22,7 @@ import id.rovadap.player.ui.browser.FolderBrowserFragment
 import id.rovadap.player.ui.dsp.DspFragment
 import id.rovadap.player.ui.online.OnlineFragment
 import id.rovadap.player.ui.player.NowPlayingFragment
+import id.rovadap.player.ui.update.AppUpdateDialogHelper
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -33,27 +34,37 @@ class MainActivity : AppCompatActivity() {
 
     private var activeTab: ActiveTab = ActiveTab.FOLDERS
     private var lastMiniArtKey: String? = null
+    private lateinit var updateDialogHelper: AppUpdateDialogHelper
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { }
 
+    private val installPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        updateDialogHelper.onInstallPermissionResult()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        updateDialogHelper = AppUpdateDialogHelper(this, installPermissionLauncher)
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragmentContainer, FolderBrowserFragment(), TAG_FOLDERS)
                 .commit()
             requestNotificationPermissionIfNeeded()
+            updateDialogHelper.autoCheckIfDue()
         }
 
         binding.btnTabFolders.setOnClickListener { openFoldersTab() }
         binding.btnTabPlayer.setOnClickListener { openPlayerTab() }
         binding.btnTabDsp.setOnClickListener { openDspTab() }
         binding.btnTabOnline.setOnClickListener { openOnlineTab() }
+        binding.btnAppSettings.setOnClickListener { updateDialogHelper.showUpdateSettingsDialog() }
         binding.miniPlayerBar.setOnClickListener { openPlayerTab() }
         binding.btnMiniPlayPause.setOnClickListener { app.playerRepository.togglePlayPause() }
 
