@@ -11,9 +11,10 @@
 
     <TextView
         android:id="@+id/tvMixIndex"
-        android:layout_width="22dp"
+        android:layout_width="26dp"
         android:layout_height="wrap_content"
         android:gravity="center"
+        android:maxLines="1"
         android:textColor="@color/online_text_light"
         android:textSize="11sp" />
 

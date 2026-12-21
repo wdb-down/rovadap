@@ -134,9 +134,11 @@ class OnlineFragment : Fragment() {
         binding.tabCharts.setOnClickListener { switchCategory(OnlineBrowseRepository.CATEGORY_CHARTS) }
         binding.tabLibrary.setOnClickListener { switchCategory(OnlineBrowseRepository.CATEGORY_LIBRARY) }
 
-        binding.cbRadioAutoQueue.isChecked = app.playerRepository.isRadioAutoQueueEnabled()
-        binding.cbRadioAutoQueue.setOnCheckedChangeListener { _, checked ->
-            app.playerRepository.setRadioAutoQueueEnabled(checked)
+        updateRadioChipUi(app.playerRepository.isRadioAutoQueueEnabled())
+        binding.cbRadioAutoQueue.setOnClickListener {
+            val next = !app.playerRepository.isRadioAutoQueueEnabled()
+            app.playerRepository.setRadioAutoQueueEnabled(next)
+            updateRadioChipUi(next)
         }
 
         searchMode = false
@@ -213,6 +215,20 @@ class OnlineFragment : Fragment() {
         b.indNewReleases.visibility = if (isNew) View.VISIBLE else View.INVISIBLE
         b.indCharts.visibility = if (isCharts) View.VISIBLE else View.INVISIBLE
         b.indLibrary.visibility = if (isLibrary) View.VISIBLE else View.INVISIBLE
+    }
+
+    private fun updateRadioChipUi(enabled: Boolean) {
+        val b = _binding ?: return
+        b.cbRadioAutoQueue.text = if (enabled) "Radio ON" else "Radio OFF"
+        b.cbRadioAutoQueue.setBackgroundResource(
+            if (enabled) R.drawable.bg_radio_pill_on else R.drawable.bg_radio_pill_off
+        )
+        b.cbRadioAutoQueue.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (enabled) R.color.accent_online_green else R.color.text_secondary
+            )
+        )
     }
 
     private fun updateAccountUi(loggedIn: Boolean) {

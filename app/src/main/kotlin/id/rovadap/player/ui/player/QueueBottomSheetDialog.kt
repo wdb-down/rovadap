@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,8 +16,13 @@ import id.rovadap.player.R
 import id.rovadap.player.RovaDapApp
 import id.rovadap.player.databinding.BottomSheetQueueBinding
 import id.rovadap.player.databinding.ItemQueueRowBinding
+import id.rovadap.player.ui.browser.resolveOnlineArtworkUrl
+import id.rovadap.player.ui.online.OnlineThumbnailLoader
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 /**
@@ -30,6 +36,7 @@ class QueueBottomSheetDialog(
 ) : BottomSheetDialog(context) {
 
     private val binding = BottomSheetQueueBinding.inflate(LayoutInflater.from(context))
+    private val artScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val adapter = QueueAdapter()
     private var collectJob: Job? = null
 
@@ -58,6 +65,7 @@ class QueueBottomSheetDialog(
     override fun dismiss() {
         collectJob?.cancel()
         collectJob = null
+        artScope.cancel()
         super.dismiss()
     }
 
@@ -80,6 +88,7 @@ class QueueBottomSheetDialog(
         private var activeIndex: Int = -1
 
         fun submit(list: List<AudioTrackItem>, current: Int) {
+            if (tracks == list && activeIndex == current) return
             tracks = list
             activeIndex = current
             @Suppress("NotifyDataSetChanged")
@@ -130,14 +139,93 @@ class QueueBottomSheetDialog(
                     render()
                 }
             }
+            bindArtwork(holder, track)
+        }
+
+        override fun onViewRecycled(holder: VH) {
+            holder.release()
+            super.onViewRecycled(holder)
+        }
+
+        private fun bindArtwork(holder: VH, track: AudioTrackItem) {
+            holder.cancelPendingArt()
+            val remoteUrl = resolveOnlineArtworkUrl(track.artworkUri)
+            val key = remoteUrl ?: track.filePath
+            holder.boundKey = key
+
+            if (remoteUrl != null) {
+                holder.art.setImageDrawable(null)
+                holder.artPlaceholder.visibility = View.VISIBLE
+                holder.thumbRequest = app.onlineThumbnailLoader.load(
+                    remoteUrl,
+                    OnlineThumbnailLoader.SMALL_SIZE
+                ) { bmp ->
+                    if (holder.boundKey == key) {
+                        if (bmp != null) {
+                            holder.art.setImageBitmap(bmp)
+                            holder.artPlaceholder.visibility = View.GONE
+                        } else {
+                            holder.art.setImageDrawable(null)
+                            holder.artPlaceholder.visibility = View.VISIBLE
+                        }
+                    }
+                }
+                return
+            }
+
+            val path = track.filePath
+            if (path.isBlank()) {
+                holder.art.setImageDrawable(null)
+                holder.artPlaceholder.visibility = View.VISIBLE
+                return
+            }
+            val cached = app.albumArtCache.peek(path, 144, track.album)
+            if (cached != null) {
+                holder.art.setImageBitmap(cached)
+                holder.artPlaceholder.visibility = View.GONE
+                return
+            }
+            holder.art.setImageDrawable(null)
+            holder.artPlaceholder.visibility = View.VISIBLE
+            holder.artJob = artScope.launch {
+                val bmp = app.albumArtCache.loadAlbumArt(path, 144, track.album)
+                if (holder.boundKey == key) {
+                    if (bmp != null) {
+                        holder.art.setImageBitmap(bmp)
+                        holder.artPlaceholder.visibility = View.GONE
+                    } else {
+                        holder.art.setImageDrawable(null)
+                        holder.artPlaceholder.visibility = View.VISIBLE
+                    }
+                }
+            }
         }
 
         inner class VH(binding: ItemQueueRowBinding) : RecyclerView.ViewHolder(binding.root) {
             val root: View = binding.root
             val index: TextView = binding.tvQueueIndex
+            val art: ImageView = binding.ivQueueArt
+            val artPlaceholder: View = binding.ivQueueArtPlaceholder
             val title: TextView = binding.tvQueueTrackTitle
             val sub: TextView = binding.tvQueueTrackSub
             val remove: ImageButton = binding.btnQueueRemove
+            var artJob: Job? = null
+            var thumbRequest: OnlineThumbnailLoader.Request? = null
+            var boundKey: String? = null
+
+            fun cancelPendingArt() {
+                artJob?.cancel()
+                artJob = null
+                thumbRequest?.cancel()
+                thumbRequest = null
+            }
+
+            fun release() {
+                cancelPendingArt()
+                boundKey = null
+                art.setImageDrawable(null)
+                artPlaceholder.visibility = View.VISIBLE
+            }
         }
     }
 }

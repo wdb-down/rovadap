@@ -297,7 +297,7 @@ class OnlineBrowseController(
             else -> result.shelves.map { BrowserRow.OnlineShelfRow(it) }
         }
         onCategoryChanged(category)
-        onContent(rows, if (isLibrary) LIBRARY_TITLE else HOME_TITLE, false)
+        onContent(rows, HOME_TITLE, false)
     }
 
     private fun emitNonHome(rows: List<BrowserRow>, title: String, canGoBack: Boolean = false) {

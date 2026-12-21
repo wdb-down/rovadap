@@ -46,6 +46,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
+internal fun resolveOnlineArtworkUrl(artworkUri: String?): String? {
+    val clean = artworkUri?.trim().orEmpty()
+    return if (clean.startsWith("http://", ignoreCase = true) ||
+        clean.startsWith("https://", ignoreCase = true)
+    ) {
+        clean
+    } else {
+        null
+    }
+}
+
 sealed interface BrowserRow {
     data class FolderRow(val folder: MusicFolder) : BrowserRow
     data class PlaylistRow(val playlist: AudioPlaylist) : BrowserRow
@@ -148,6 +159,7 @@ class BrowserAdapter(
 
     override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
         when (holder) {
+            is TrackViewHolder -> holder.release()
             is OnlineTrackViewHolder -> holder.release()
             is OnlineShelfItemViewHolder -> holder.release()
             is OnlineHeaderViewHolder -> holder.release()
@@ -349,7 +361,8 @@ class BrowserAdapter(
         private val binding: ItemTrackBinding
     ) : RecyclerView.ViewHolder(binding.root) {
         private var artJob: Job? = null
-        private var boundArtPath: String? = null
+        private val remoteArt = RemoteArtBinder(binding.ivTrackArt, binding.ivTrackArtPlaceholder)
+        private var boundArtKey: String? = null
 
         fun bind(row: BrowserRow.TrackRow) {
             val track = row.track
@@ -368,15 +381,23 @@ class BrowserAdapter(
             binding.tvTrackDuration.text = TimeFormatter.formatMs(track.durationMs)
 
             artJob?.cancel()
-            val path = track.filePath
-            boundArtPath = path
-            artJob = loadArtInto(
-                target = binding.ivTrackArt,
-                placeholder = binding.ivTrackArtPlaceholder,
-                filePath = path,
-                album = track.album,
-                maxSizePx = 144
-            ) { boundArtPath == path }
+            artJob = null
+            val remoteUrl = resolveOnlineArtworkUrl(track.artworkUri)
+            if (remoteUrl != null) {
+                boundArtKey = remoteUrl
+                remoteArt.bind(remoteUrl, OnlineThumbnailLoader.SMALL_SIZE)
+            } else {
+                remoteArt.release()
+                val path = track.filePath
+                boundArtKey = path
+                artJob = loadArtInto(
+                    target = binding.ivTrackArt,
+                    placeholder = binding.ivTrackArtPlaceholder,
+                    filePath = path,
+                    album = track.album,
+                    maxSizePx = 144
+                ) { boundArtKey == path }
+            }
 
             binding.root.setOnClickListener { onTrackClick(row) }
             if (onTrackMoreClick != null) {
@@ -389,6 +410,13 @@ class BrowserAdapter(
             } else {
                 binding.btnTrackMore.visibility = View.GONE
             }
+        }
+
+        fun release() {
+            artJob?.cancel()
+            artJob = null
+            boundArtKey = null
+            remoteArt.release()
         }
     }
 

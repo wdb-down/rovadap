@@ -1,6 +1,7 @@
 package id.rovadap.player.ui.online
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
@@ -72,12 +73,15 @@ class YouTubeLoginActivity : AppCompatActivity() {
         wv.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            databaseEnabled = true
             setSupportZoom(true)
             builtInZoomControls = true
             displayZoomControls = false
             loadsImagesAutomatically = true
-            // Remove WebView marker so Google does not reject with disallowed_useragent.
-            userAgentString = userAgentString.replace("; wv", "")
+            // Remove WebView markers so Google does not reject with disallowed_useragent.
+            userAgentString = userAgentString
+                .replace("; wv", "")
+                .replace("Version/4.0 ", "")
         }
         Log.d(TAG, "UA ${wv.settings.userAgentString}")
         wv.webViewClient = object : WebViewClient() {
@@ -142,9 +146,13 @@ class YouTubeLoginActivity : AppCompatActivity() {
 
             override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
                 Log.w(TAG, "onRenderProcessGone didCrash=${detail?.didCrash()}")
-                Toast.makeText(this@YouTubeLoginActivity, "Proses WebView berhenti. Coba lagi atau Tempel Cookie manual.", Toast.LENGTH_LONG).show()
+                try {
+                    (view?.parent as? ViewGroup)?.removeView(view)
+                    view?.destroy()
+                } catch (_: Throwable) {
+                }
                 webView = null
-                finish()
+                showError("Proses WebView bermasalah. Ketuk Tempel Cookie di kanan atas.")
                 return true
             }
         }
@@ -154,9 +162,20 @@ class YouTubeLoginActivity : AppCompatActivity() {
         val scheme = uri.scheme?.lowercase().orEmpty()
         if (scheme != "http" && scheme != "https") {
             val fallback = uri.getQueryParameter("browser_fallback_url")
+                ?: runCatching {
+                    Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME)
+                        .getStringExtra("browser_fallback_url")
+                }.getOrNull()
             Log.d(TAG, "Block non-http url: $uri fallback=$fallback")
-            if (!fallback.isNullOrBlank() && (fallback.startsWith("http://") || fallback.startsWith("https://"))) {
-                view?.loadUrl(fallback)
+            if (!fallback.isNullOrBlank()) {
+                val fbUri = Uri.parse(fallback)
+                val fbScheme = fbUri.scheme?.lowercase().orEmpty()
+                val fbHost = fbUri.host?.lowercase().orEmpty()
+                if ((fbScheme == "http" || fbScheme == "https") &&
+                    fbHost != "play.google.com" && !fbHost.endsWith(".play.google.com")
+                ) {
+                    view?.loadUrl(fallback)
+                }
             }
             return true
         }

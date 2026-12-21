@@ -57,6 +57,17 @@
         android:visibility="visible" />
 
     <TextView
+        android:id="@+id/tvLoginHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="5dp"
+        android:text="Jika halaman login tetap kosong di perangkat ini, ketuk Tempel Cookie di kanan atas."
+        android:textColor="@color/online_text_light"
+        android:textSize="11sp" />
+
+    <TextView
         android:id="@+id/tvLoginError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

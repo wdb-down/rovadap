@@ -7,11 +7,13 @@ Pemutar musik Android audiophile ringan yang dioptimalkan untuk perangkat dengan
 - **Pemutaran Offline**: DAP Mode khusus pemutar musik, penjelajah folder (mendukung pembacaan `.cue` sheet serta format FLAC, WAV, ALAC, OPUS, OGG, M4A, dan MP3), serta fitur Pocket Lock.
 - **DSP 32-bit Float & Parametric EQ**: Pipeline pemrosesan audio 32-bit float dengan 10-Band Parametric EQ (TDF-II), Auto-Preamp, Soft Limiter (`-0.5 dBFS`), ReplayGain, Stereo Balance, dan IEM Crossfeed.
 - **Dukungan USB DAC**: Output USB DAC terintegrasi di aplikasi beserta skrip utilitas pendamping pada `tools/rovadap_usb_dac.py` (`tools/README_USB_DAC.md`).
-- **Streaming YouTube Music**: Integrasi klien InnerTube dengan cache hemat memori (`RGB_565` thumbnail & disk cache thumbnail 16 MB, cache stream audio 128 MB), kategori Home / New Releases / Charts, halaman Detail Album & Artis, Radio Auto-Queue, tab Pustaka akun, serta mekanisme fallback untuk pemutaran lagu bertanda usia 17+.
+- **Streaming YouTube Music**: Integrasi klien InnerTube dengan cover art ringan (`RGB_565` & disk cache thumbnail 16 MB, cache stream audio 128 MB) di tab Online, DAP Mode, maupun daftar antrean DAP Mode & Player; kategori Home / New Releases / Charts, Detail Album & Artis, indikator interaktif `Radio ON/OFF` (Radio Auto-Queue), tab Pustaka akun, serta mekanisme fallback untuk lagu bertanda usia 17+.
+- **Antarmuka & Kompatibilitas**: Tombol `Antrean (N)` pada tab Player serta kompatibilitas notifikasi playback untuk Android 13–15 (`POST_NOTIFICATIONS` & `mediaPlayback` foreground service).
 
-## Catatan Status `v1.0.0-beta`
+## Catatan Status `v1.0.0`
 
-- Untuk masuk ke akun YouTube Music, disarankan menggunakan opsi **Tempel Cookie** bila login via WebView mengalami kendala pada perangkat tertentu.
+- Rilis stabil **v1.0.0** mencakup perbaikan stabilisasi `YouTubeLoginActivity`, tampilan cover art lagu online di kedua daftar antrean, serta polesan UI untuk layar 720×1280.
+- Untuk login akun YouTube Music, opsi **Tempel Cookie** tetap tersedia di toolbar sebagai jalur cadangan hemat RAM apabila WebView pada perangkat tertentu bermasalah.
 
 ## Build dari Source
 
