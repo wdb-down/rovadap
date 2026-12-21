@@ -16,6 +16,10 @@ Pemutar musik Android audiophile ringan yang dioptimalkan untuk perangkat dengan
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/online.png" alt="Tab Online RovaDAP" width="240" /> | <img src="docs/screenshots/player.png" alt="Tab Player dan Antrean RovaDAP" width="240" /> | <img src="docs/screenshots/dap-mode.png" alt="Dedicated DAP Mode RovaDAP" width="240" /> |
 
+| Tab DSP / Parametric EQ | Dialog Antrean Online |
+| :---: | :---: |
+| <img src="docs/screenshots/dsp.png" alt="Tab DSP dan Parametric EQ RovaDAP" width="240" /> | <img src="docs/screenshots/queue.png" alt="Dialog Antrean Lagu Online RovaDAP" width="240" /> |
+
 ## Catatan Status `v1.0.0`
 
 - Rilis stabil **v1.0.0** mencakup perbaikan stabilisasi `YouTubeLoginActivity`, tampilan cover art lagu online di kedua daftar antrean, serta polesan UI untuk layar 720×1280.
